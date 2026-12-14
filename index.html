@@ -354,6 +354,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .track .meta .tag { font-size:12px; color:var(--gray-400); font-family:"Space Grotesk",sans-serif; }
   .track .wave { display:flex; align-items:center; gap:2px; height:22px; flex-shrink:0; width:120px; }
   .track .wave span { width:2px; background:var(--gray-300); border-radius:2px; }
+  .track.playable .play { background:none; color:var(--black); cursor:pointer; font-family:inherit; transition:all .25s ease; }
+  .track.playable .play:hover, .track.playable.playing .play { background:var(--black); color:#fff; }
+  .track.playable .wave span { transition:background .2s ease; }
+  .track.playable .wave span.on { background:var(--black); }
+  .track.playable.playing .wave span { animation:wave-pulse 1.2s ease-in-out infinite; }
+  @keyframes wave-pulse { 0%,100% { opacity:1; } 50% { opacity:0.45; } }
   .track .duration { font-family:"Space Grotesk",sans-serif; font-size:12px; color:var(--gray-400); width:40px; text-align:right; }
 
   /* ===== 動画 ===== */
@@ -807,11 +813,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2>制作している機能性音楽</h2>
       </div>
       <div class="track-list">
-        <div class="track">
-          <div class="play">▶</div>
+        <div class="track playable" data-src="audio/madobe-no-yohaku.mp3">
+          <button type="button" class="play" aria-label="Madobe-no-Yohaku を再生">▶</button>
           <div class="meta">
-            <p class="title">Track Title 01</p>
-            <p class="tag">DEEP RELAX / 432Hz</p>
+            <p class="title">Madobe-no-Yohaku</p>
+            <p class="tag">DEEP RELAX</p>
           </div>
           <div class="wave">
             <span style="height:8px"></span><span style="height:16px"></span><span style="height:6px"></span>
@@ -819,7 +825,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <span style="height:5px"></span><span style="height:14px"></span><span style="height:9px"></span>
             <span style="height:17px"></span><span style="height:7px"></span><span style="height:12px"></span>
           </div>
-          <p class="duration">4:12</p>
+          <p class="duration">2:00</p>
         </div>
         <div class="track">
           <div class="play">▶</div>
@@ -952,6 +958,51 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       });
       nav.querySelectorAll('a').forEach(function (link) {
         link.addEventListener('click', closeMenu);
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var current = null;
+      document.querySelectorAll('.track.playable').forEach(function (track) {
+        var btn = track.querySelector('.play');
+        var bars = track.querySelectorAll('.wave span');
+        var dur = track.querySelector('.duration');
+        var total = dur ? dur.textContent : '';
+        var audio = new Audio(track.getAttribute('data-src'));
+        audio.preload = 'none';
+        function fmt(t) { t = Math.floor(t); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); }
+        function reset() {
+          track.classList.remove('playing');
+          btn.textContent = '▶';
+          btn.setAttribute('aria-label', btn.getAttribute('aria-label').replace('一時停止', '再生'));
+        }
+        btn.addEventListener('click', function () {
+          if (audio.paused) {
+            if (current && current !== audio) current.pause();
+            current = audio;
+            audio.play();
+          } else {
+            audio.pause();
+          }
+        });
+        audio.addEventListener('play', function () {
+          track.classList.add('playing');
+          btn.textContent = '❚❚';
+          btn.setAttribute('aria-label', btn.getAttribute('aria-label').replace('再生', '一時停止'));
+        });
+        audio.addEventListener('pause', reset);
+        audio.addEventListener('ended', function () {
+          audio.currentTime = 0;
+          bars.forEach(function (b) { b.classList.remove('on'); });
+          if (dur) dur.textContent = total;
+        });
+        audio.addEventListener('timeupdate', function () {
+          if (!audio.duration) return;
+          var ratio = audio.currentTime / audio.duration;
+          bars.forEach(function (b, i) { b.classList.toggle('on', i / bars.length < ratio); });
+          if (dur) dur.textContent = fmt(audio.currentTime);
+        });
       });
     })();
   </script>
