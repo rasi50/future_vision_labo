@@ -44,6 +44,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     letter-spacing:0.02em;
   }
   .en-display { font-family:"Space Grotesk",sans-serif; }
+  /* 見出し・本文の改行を自然に */
+  h1,h2,h3,h4 { text-wrap:balance; word-break:auto-phrase; }
+  p { text-wrap:pretty; }
+  .nb { display:inline-block; }
   .wrap { max-width:1120px; margin:0 auto; padding:0 32px; }
   a { text-decoration:none; color:inherit; }
   img { display:block; max-width:100%; }
@@ -345,7 +349,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     display:flex; align-items:flex-end; gap:5px; height:110px; padding:0 4px;
   }
   .freq-visual span {
-    flex:1; background:linear-gradient(to top, #fff, #666);
+    flex:1; height:100%; transform-origin:bottom; background:linear-gradient(to top, #fff, #666);
     border-radius:2px; opacity:0.85;
     animation:freq 2.4s ease-in-out infinite;
   }
@@ -618,7 +622,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="wrap">
       <div class="intro">
         <p class="eyebrow center">OUR VISION</p>
-        <h2 style="font-size:26px; line-height:1.7;">FUTURE_VISION_LABOが目指す、5つのアプローチ</h2>
+        <h2 style="font-size:26px; line-height:1.7;"><span class="nb">FUTURE_VISION_LABOが目指す、</span><span class="nb">5つのアプローチ</span></h2>
         <p style="margin-top:20px;">栄養アドバイス、アーユルヴェーダ、CS60、機能性音楽、そしてオンライン学習サービス。心と体、両方の側面からアプローチする5本柱を展開していきます。CS60から先行してスタートし、機能性音楽とオンライン学習サービスも公開中です。</p>
       </div>
       <div class="vision-list">
@@ -698,7 +702,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="target">
     <div class="wrap section-head">
       <p class="eyebrow center">FOR YOU</p>
-      <h2>こんなお悩みはありませんか?</h2>
+      <h2>こんなお悩みは<span class="nb">ありませんか?</span></h2>
     </div>
     <div class="target-grid">
       <div class="target-item">
@@ -738,7 +742,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="wrap">
       <div class="intro">
         <p class="eyebrow center">WHAT WE OFFER</p>
-        <h2>CS60による施術をモニターとしてご提供。<br>Ayurvedaのドウシャ診断、栄養アドバイスも可能です。</h2>
+        <h2><span class="nb">CS60による施術を</span><span class="nb">モニターとしてご提供。</span><br><span class="nb">Ayurvedaのドウシャ診断、</span><span class="nb">栄養アドバイスも</span><span class="nb">可能です。</span></h2>
         <p>施術中は音叉もしくは機能性音楽を流しながら、CS60で施術いたします。</p>
       </div>
       <div class="pillars">
@@ -806,7 +810,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="about-music" id="music">
     <div class="wrap">
       <p class="eyebrow">03 / FUNCTIONAL MUSIC</p>
-      <h2>機能性音楽とは、心と体の状態に働きかけるために設計された音楽です。</h2>
+      <h2><span class="nb">機能性音楽とは、</span><span class="nb">心と体の状態に</span><span class="nb">働きかけるために</span><span class="nb">設計された音楽です。</span></h2>
       <p class="body">
         単なるBGMではなく、周波数・リズム・音色を意図的に構成し、自律神経やホルモンバランス、深いリラクゼーションへとアプローチします。CS60による細胞への電位刺激と組み合わせることで、身体と感覚の両面から本来の健やかさを引き出します。
       </p>
@@ -870,7 +874,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow center">MOVIE & PRESS</p>
-        <h2>著名人・メディアが注目するCS60</h2>
+        <h2><span class="nb">著名人・メディアが</span><span class="nb">注目するCS60</span></h2>
       </div>
       <div class="video-grid">
         <div>
@@ -925,7 +929,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="blob blob2"></div>
     <div class="entry-inner">
       <p class="eyebrow center">ENTRY</p>
-      <h2 style="font-size:28px; margin-top:8px;">CS60施術モニター お申込みはこちら</h2>
+      <h2 style="font-size:28px; margin-top:8px;"><span class="nb">CS60施術モニター</span> <span class="nb">お申込みはこちら</span></h2>
       <p style="font-size:13px; color:var(--gray-600); margin-top:12px;">価格・注意事項はページ上部をご確認ください。</p>
       <div class="form-embed">
         <iframe src="https://forms.gle/9u8mFjRxgRGEmQVQ8" title="お申込みフォーム">読み込んでいます…</iframe>
