@@ -28,6 +28,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   * { margin:0; padding:0; box-sizing:border-box; }
   html { scroll-behavior:smooth; }
+  [id] { scroll-margin-top:84px; }
   body {
     font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;
     color:var(--gray-800);
@@ -213,6 +214,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .vision-item.active .status { background:var(--black); color:#fff; }
   .vision-item .status.soon { border:1px solid var(--gray-300); color:var(--gray-400); }
   .vision-item .status.free { border:1px solid #3f8f7a; color:#2f6e5c; background:rgba(63,143,122,0.08); }
+  .vision-item .status.soon { border-style:dashed; background:transparent; }
+  .vision-item.open { background:var(--white); }
+  a.vision-item { transition:background .2s ease; }
+  a.vision-item:hover { background:#f6fbf9; }
+  .vision-item .status.live {
+    border:1px solid #3f8f7a; color:#fff; background:#3f8f7a;
+    display:inline-flex; align-items:center; gap:6px;
+  }
+  .vision-item .status.live::before {
+    content:""; width:0; height:0;
+    border-left:7px solid #fff; border-top:4.5px solid transparent; border-bottom:4.5px solid transparent;
+  }
+  .vision-item .go { font-family:"Space Grotesk",sans-serif; color:#3f8f7a; font-size:14px; flex-shrink:0; transition:transform .2s ease; }
+  a.vision-item:hover .go { transform:translateX(3px); }
 
   /* ===== オンライン学習サービス 無料プレビュー ===== */
   .free-preview {
@@ -491,10 +506,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .music-works, .videos, .pricing, .form-section { padding-top:64px; padding-bottom:64px; }
 
     .vision .intro h2 { font-size:21px; }
-    .vision-item { flex-wrap:wrap; gap:8px 16px; padding:20px 4px; }
-    .vision-item .name { flex:1 0 auto; }
-    .vision-item .desc { flex:1 1 100%; order:3; }
-    .vision-item .status { margin-left:auto; }
+    .vision-item { display:grid; grid-template-columns:28px 1fr auto; column-gap:12px; row-gap:6px; padding:20px 14px; align-items:center; }
+    .vision-item .idx { grid-area:1 / 1; }
+    .vision-item .name { grid-area:1 / 2; min-width:0; line-height:1.5; }
+    .vision-item .status { grid-area:1 / 3; justify-self:end; padding:4px 11px; font-size:10.5px; }
+    .vision-item .name { font-size:15px; word-break:keep-all; }
+    .vision-item .desc { grid-area:2 / 2 / 3 / 4; }
+    .vision-item .go { display:none; }
 
     .section-head h2 { font-size:22px; }
     .offer .intro h2 { font-size:21px; }
@@ -601,7 +619,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="intro">
         <p class="eyebrow center">OUR VISION</p>
         <h2 style="font-size:26px; line-height:1.7;">FUTURE_VISION_LABOが目指す、5つのアプローチ</h2>
-        <p style="margin-top:20px;">栄養アドバイス、アーユルヴェーダ、CS60、機能性音楽、そしてオンライン学習サービス。心と体、両方の側面からアプローチする5本柱を展開していきます。まずは、体感としてわかりやすいCS60から先行してスタートしました。</p>
+        <p style="margin-top:20px;">栄養アドバイス、アーユルヴェーダ、CS60、機能性音楽、そしてオンライン学習サービス。心と体、両方の側面からアプローチする5本柱を展開していきます。CS60から先行してスタートし、機能性音楽とオンライン学習サービスも公開中です。</p>
       </div>
       <div class="vision-list">
         <div class="vision-item active">
@@ -622,21 +640,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="desc">ドウシャ診断から、本来の体質へ戻すアプローチ。</span>
           <span class="status soon">Coming Soon</span>
         </div>
-        <div class="vision-item">
+        <a class="vision-item open" href="#music">
           <span class="idx">04</span>
           <span class="name">機能性音楽</span>
           <span class="desc">周波数設計された音楽による、深いリラクゼーション。</span>
-          <span class="status soon">Coming Soon</span>
-        </div>
-        <div class="vision-item">
+          <span class="status live">試聴できます</span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+        <a class="vision-item open" href="#free-preview">
           <span class="idx">05</span>
-          <span class="name">オンライン学習サービス</span>
+          <span class="name">オンライン学習<wbr>サービス</span>
           <span class="desc">場所を選ばず学べる、ヘルスケアの学習コンテンツ。</span>
-          <span class="status free">無料コンテンツ配信中</span>
-        </div>
+          <span class="status free">無料配信中</span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
       </div>
 
-      <div class="free-preview">
+      <div class="free-preview" id="free-preview">
         <div class="free-preview-grid">
           <div class="video-box" style="border:1px solid var(--gray-300);">
             <iframe width="100%" height="100%" src="https://www.youtube.com/embed/vDo746D_7GM" title="食べてから消化・吸収まで" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="display:block;"></iframe>
