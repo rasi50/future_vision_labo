@@ -286,11 +286,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .target-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--gray-300); max-width:900px; margin:0 auto; }
   .target-item { background:var(--gray-100); padding:44px 36px; text-align:center; }
   .target-item .illust {
-    width:72px; height:72px; border-radius:50%; background:var(--white);
+    width:88px; height:88px; border-radius:50%; background:var(--white);
     border:1px solid var(--gray-300); display:flex; align-items:center; justify-content:center;
     margin:0 auto 20px;
   }
-  .target-item .illust svg { width:34px; height:34px; }
+  .target-item .illust svg { width:44px; height:44px; }
+  .target-item .illust .icon-line, .target-item .illust .icon-line-soft { stroke-width:1.6; }
   .target-item .num { font-family:"Space Grotesk",sans-serif; font-size:12px; color:var(--gray-500); margin-bottom:10px; letter-spacing:0.05em; }
   .target-item h3 { font-size:18px; margin-bottom:12px; line-height:1.6; }
   .target-item p { font-size:13px; color:var(--gray-600); }
@@ -722,37 +723,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="target">
     <div class="wrap section-head">
       <p class="eyebrow center">FOR YOU</p>
-      <h2>こんなお悩みは<span class="nb">ありませんか?</span></h2>
+      <h2>こんな方に<span class="nb">おすすめです</span></h2>
     </div>
     <div class="target-grid">
       <div class="target-item">
         <div class="illust">
           <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="19" cy="6" r="2.6" class="icon-line"/>
-            <path d="M17 10 L13 15 L16 18 L14 26" class="icon-line"/>
-            <path d="M16 18 L22 21 L25 27" class="icon-line"/>
-            <path d="M13 15 L6 17" class="icon-line"/>
-            <path d="M14 26 L9 29" class="icon-line"/>
-            <path d="M14 26 L19 29" class="icon-line"/>
+            <path d="M5 5 V27 H27" class="icon-line-soft"/>
+            <path d="M9 22 L14 16 L18 19 L25 11" class="icon-line"/>
+            <path d="M20 11 H25 V16" class="icon-line"/>
           </svg>
         </div>
         <p class="num">01</p>
         <h3>パフォーマンスを<br>向上させたい方</h3>
-        <p>ビジネスや日々の活動のパフォーマンスを高めたい方に。</p>
+        <p>仕事や勉強で集中力を保ちたい、ここ一番で力を発揮したい方に。</p>
       </div>
       <div class="target-item">
         <div class="illust">
           <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="16" cy="7" r="2.6" class="icon-line"/>
-            <path d="M16 11 L16 18" class="icon-line"/>
-            <path d="M16 14 L9 19 M16 14 L23 19" class="icon-line"/>
-            <path d="M16 18 L8 24 M16 18 L24 24" class="icon-line"/>
-            <path d="M8 24 Q16 28 24 24" class="icon-line-soft"/>
+            <rect x="4" y="10" width="22" height="13" rx="2" class="icon-line"/>
+            <path d="M28 14.5 V18.5" class="icon-line"/>
+            <path d="M16.5 12.5 L12.5 17 H17.5 L13.5 21" class="icon-line"/>
           </svg>
         </div>
         <p class="num">02</p>
         <h3>運動習慣がある方<br>疲労感が抜けない方</h3>
-        <p>ランニングやヨガなどの運動習慣があり、疲労感が抜けない方に。</p>
+        <p>ランニングやヨガを続けていて、休んでも疲れが残りやすい方に。</p>
       </div>
     </div>
   </section>
